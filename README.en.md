@@ -10,7 +10,7 @@ A Rime schema for Mandarin Chinese that splits syllables the way Zhuyin (Bopomof
 
 - **Zhuyin-style syllable structure**: initials, glides, and finals are separated in a phonologically natural way.
 - **Bopomofo preedit display**: the preedit area shows Bopomofo symbols while you type, including multi-syllable input.
-- **Tone input**: tones are entered with a final key (`q`, `z`, `r`, `s`, `l`).
+- **Tone input**: tones are entered with a final key (`q`, `r`, `z`, `s`, `l`).
 - **Based on [terra_pinyin](https://github.com/rime/rime-terra-pinyin)**: uses the `terra_pinyin` dictionary for toned words and phrases, and shares the `terra_pinyin` user dictionary.
 - **Position-aware keymap**: a key's role (initial, final, tone, or zero-initial marker) is determined by its position in the syllable.
 
