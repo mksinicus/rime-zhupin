@@ -119,72 +119,59 @@ translator:
   spelling_hints: 5
   prism: toned_zhupin
   # 预编辑区的转换，根据输入码。以 C-RET 上屏
-  # 目前只能实现单字。双拼复用了字母，导致不好用正则划分音节；除非穷举。
+  # Rime 会在 preedit 串中用空格（或用户输入的 '）自动分隔音节；
+  # 以下规则按音节 token 局部处理，因此多音节也能转换。
   preedit_format:
-  # 声调
-  - xform (.)q $1ˉ
-  - xform (.)z $1ˊ
-  - xform ^er ㄦ
-  - xform (.)r $1ˇ
-  - xform (.)s $1ˋ
-  - xform (.+)l ˙$1
-  # 处理拼音中的特殊组合
-  - xform ^([iu])e$ $1ㄜ
-  - xform ([iuy])e $1ㄝ
-  - xform ([jqx])e $1ㄧㄝ
-  - xform ([nl]v)e $1ㄝ
-  - xform eh ㄝ
-  # 带介母的
-  - xform ([jqxnl])v $1ㄩ
-  - xform yv ㄩ
-  - xform yi ㄧ
-  - xform ww ㄨ
-  - xform ^er ㄦ
-  - xform ^([viurzcs])i $1
-  # 正常的声母
-  - xform ^b ㄅ
-  - xform p ㄆ
-  - xform m ㄇ
-  - xform ^f ㄈ
-  - xform ^d ㄉ
-  - xform t ㄊ
-  - xform ^n ㄋ
-  - xform l ㄌ
-  - xform ^g ㄍ
-  - xform k ㄎ
-  - xform ^h ㄏ
-  - xform j ㄐ
-  - xform q ㄑ
-  - xform ^x ㄒ
-  - xform ^v ㄓ
-  - xform ^i ㄔ
-  - xform u ㄕ
-  - xform r ㄖ
-  - xform z ㄗ
-  - xform ^c ㄘ
-  - xform s ㄙ
-  - xform y ㄧ
-  - xform w ㄨ
-  # 处理零声母，添加等会删去的占位符
-  - xform ^a([adxbg]) \|$1
-  - xform ^e([ecnh]) \|$1
-  - xform ^o([of]) \|$1
-  - xform (.)i $1ㄧ
-  - xform (.)w $1ㄨ
-  # 这个没有歧义，删去要求以正确显示
-  - xform a ㄚ
-  - xform o ㄛ
-  - xform e ㄜ
-  - xform v ㄩ
-  - xform (.)x $1ㄞ
-  - xform (.)c $1ㄟ
-  - xform (.)d $1ㄠ
-  - xform (.)f $1ㄡ
-  - xform (.)b $1ㄢ
-  - xform (.)n $1ㄣ
-  - xform (.)g $1ㄤ
-  - xform (.)h $1ㄥ
-  - xform/\|//
+  # 特殊 token：er / eh（需先处理，避免 e 被当成零声母韵母）
+  - "xform/(^|[ '])er(?=[qzrsl]?(?:[ ']|$))/$1ㄦ/"
+  - "xform/(^|[ '])eh(?=[qzrsl]?(?:[ ']|$))/$1ㄝ/"
+  # 把每个音节开头的声母换成大写临时占位符
+  - "xform/(^|[ '])b/$1B/"
+  - "xform/(^|[ '])p/$1P/"
+  - "xform/(^|[ '])m/$1M/"
+  - "xform/(^|[ '])f/$1F/"
+  - "xform/(^|[ '])d/$1D/"
+  - "xform/(^|[ '])t/$1T/"
+  - "xform/(^|[ '])n/$1N/"
+  - "xform/(^|[ '])l/$1L/"
+  - "xform/(^|[ '])g/$1G/"
+  - "xform/(^|[ '])k/$1K/"
+  - "xform/(^|[ '])h/$1H/"
+  - "xform/(^|[ '])j/$1J/"
+  - "xform/(^|[ '])q/$1Q/"
+  - "xform/(^|[ '])x/$1X/"
+  - "xform/(^|[ '])v/$1V/"
+  - "xform/(^|[ '])i/$1I/"
+  - "xform/(^|[ '])u/$1U/"
+  - "xform/(^|[ '])r/$1R/"
+  - "xform/(^|[ '])z/$1Z/"
+  - "xform/(^|[ '])c/$1C/"
+  - "xform/(^|[ '])s/$1S/"
+  - "xform/(^|[ '])y/$1Y/"
+  - "xform/(^|[ '])w/$1W/"
+  # y / w 开头的整体认读或合口呼特殊情况
+  - "xform/(^|[ '])Yi(?=[qzrsl]?(?:[ ']|$))/$1i/"
+  - "xform/(^|[ '])Yv/$1v/"
+  - "xform/(^|[ '])Ww/$1w/"
+  # zhi / chi / shi / ri / zi / ci / si 的舌尖元音 i 不另写 ㄧ
+  - "xform/(^|[ '])([VIURZCS])i(?=[qzrsl]?(?:[ ']|$))/$1$2/"
+  # j / q / x 隐含的 i 介音
+  - "xform/(^|[ '])([JQX])([adfbngh])/$1$2i$3/"
+  - "xform/(^|[ '])([JQX])e/$1$2ie/"
+  # e 在 i / ü / y 后读 ㄝ
+  - "xform/([iv])e/$1ㄝ/"
+  - "xform/(^|[ '])Ye/$1Yㄝ/"
+  # 零声母 a / e / o 的重复首字母只是占位符
+  - "xform/(^|[ '])([aoe])(?=[aoeiwvxcdfbngh])/$1/"
+  # 韵母/声母统一映射为注音符号
+  - "xlit/BPMFDTNLGKHJQXVIURZCSYW/ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨ/"
+  - "xlit/aoeiwvxcdfbngh/ㄚㄛㄜㄧㄨㄩㄞㄟㄠㄡㄢㄣㄤㄥ/"
+  # 声调（每个音节末尾）
+  - "xform/(^|[ '])([^ ']+)q(?=[ ']|$)/$1$2ˉ/"
+  - "xform/(^|[ '])([^ ']+)z(?=[ ']|$)/$1$2ˊ/"
+  - "xform/(^|[ '])([^ ']+)r(?=[ ']|$)/$1$2ˇ/"
+  - "xform/(^|[ '])([^ ']+)s(?=[ ']|$)/$1$2ˋ/"
+  - "xform/(^|[ '])([^ ']+)l(?=[ ']|$)/$1˙$2/"
   # 候选词区的转换，根据词典。以 C-S-RET 上屏
   # Copied from terra_pinyin, original author: 佛振 <chen.sst@gmail.com>
   comment_format:

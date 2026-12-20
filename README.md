@@ -75,6 +75,12 @@ This document lists only the differences from the standard Quanpin (Full Pinyin)
 -   `ww`: _wu_
 -   `yv`: _yu_
 
+**v3.0**: `preedit_format` now displays Bopomofo correctly for multi-syllable input by processing each space-separated syllable token separately. This also fixes the display of implicit _i_ glides after `j`, `q`, `x` (for example `ja` → `ㄐㄧㄚ`).
+
+**v3.0**: 预编辑区现在按音节分隔符逐音节转换，多音节输入也能正确显示注音符号；同时修复了 `j`, `q`, `x` 隐含 _i_ 介音的显示（例如 `ja` → `ㄐㄧㄚ`）。
+
+- `maq qiq`: ㄇㄚˉ ㄑㄧˉ
+
 ### Miscellaneous | 其他
 
 Pinyin avoids zero-initials except for syllables starting with *a, e, o*. 
