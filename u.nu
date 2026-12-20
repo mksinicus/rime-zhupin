@@ -64,6 +64,6 @@ alias core-zip = zip
 export def zip [
   filename: string
 ] {
-  tar caf $filename toned_zhupin.schema.yaml UNLICENSE README.md
+  tar caf $filename toned_zhupin.schema.yaml LICENSE README.md README.en.md keymap.svg keymap-en.svg
 }
 export alias z = zip

@@ -4,7 +4,7 @@
 schema:
   schema_id: toned_zhupin
   name: "注拼"
-  version: "3.0"
+  version: "3.1"
   author:
   - mksinicus <marcuszhonggh@foxmail.com>
   description: |
@@ -122,8 +122,9 @@ translator:
   # Rime 会在 preedit 串中用空格（或用户输入的 '）自动分隔音节；
   # 以下规则按音节 token 局部处理，因此多音节也能转换。
   preedit_format:
-  # 特殊 token：er / eh（需先处理，避免 e 被当成零声母韵母）
+  # 特殊 token：er / r / eh（需先处理，避免 e 被当成零声母韵母）
   - "xform/(^|[ '])er(?=[qzrsl]?(?:[ ']|$))/$1ㄦ/"
+  - "xform/(^|[ '])r(?=[qzrsl]?(?:[ ']|$))/$1ㄦ/"
   - "xform/(^|[ '])eh(?=[qzrsl]?(?:[ ']|$))/$1ㄝ/"
   # 把每个音节开头的声母换成大写临时占位符
   - "xform/(^|[ '])b/$1B/"

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="708" viewBox="0 0 1280 708">
+  <defs>
+    <style>
+      .bg { fill: #f5f1e8; }
+      .title { font: 700 32px "Sarasa UI SC", "Noto Sans CJK SC", sans-serif; fill: #242822; }
+      .key { fill: #fffdf8; stroke: #c9c0b0; stroke-width: 1.5; }
+      .keyletter { font: 700 28px "Sarasa UI SC", "DejaVu Sans", sans-serif; fill: #282c26; }
+      .chip-init { font: 600 11px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #33657f; }
+      .chip-fin { font: 600 11px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #a65f22; }
+      .chip-tone { font: 600 11px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #47753f; }
+      .chip-zero { font: 600 11px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #76509b; }
+      .chip-glide { font: 600 11px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #8a4a6e; }
+      .panel { fill: #fffdf8; stroke: #d7cfbf; stroke-width: 1.2; }
+      .panel-title { font: 700 17px "Sarasa UI SC", "Noto Sans CJK SC", sans-serif; fill: #2d332c; }
+      .body { font: 400 15px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #3d423a; }
+      .it { font: italic 400 15px "Sarasa UI SC", "Noto Sans CJK TC", sans-serif; fill: #3d423a; }
+      .code { font: 600 15px "Iosevka Slab", "DejaVu Sans Mono", monospace; fill: #2d332c; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="708"/>
+  <text class="title" x="60" y="58">rime-zhupin · Zhupin Keymap</text>
+
+  <!-- Keyboard row 1 -->
+  <g transform="translate(106,100)">
+    <g transform="translate(0,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">Q</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">q</tspan> ㄑ</text><text class="chip-tone" x="12" y="76">Tone 1 ˉ</text></g>
+    <g transform="translate(108,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">W</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">w</tspan> ㄨ</text><text class="chip-glide" x="12" y="72">Glide <tspan style="font-style: italic">u</tspan> ㄨ</text><text class="chip-fin" x="12" y="86">Coda <tspan style="font-style: italic">u</tspan> ㄨ</text></g>
+    <g transform="translate(216,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">E</text><text class="chip-zero" x="12" y="58">ZeroInit <tspan style="font-style: italic">e</tspan></text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">e</tspan> ㄜ <tspan style="font-style: italic">ê</tspan> ㄝ</text></g>
+    <g transform="translate(324,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">R</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">r</tspan> ㄖ</text><text class="chip-fin" x="12" y="72">Coda <tspan style="font-style: italic">er/r</tspan> ㄦ</text><text class="chip-tone" x="12" y="86">Tone 3 ˇ</text></g>
+    <g transform="translate(432,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">T</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">t</tspan> ㄊ</text></g>
+    <g transform="translate(540,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">Y</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">y</tspan> ㄧ</text></g>
+    <g transform="translate(648,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">U</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">sh</tspan> ㄕ</text></g>
+    <g transform="translate(756,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">I</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">ch</tspan> ㄔ</text><text class="chip-glide" x="12" y="72">Glide <tspan style="font-style: italic">i</tspan> ㄧ</text><text class="chip-fin" x="12" y="86">Coda <tspan style="font-style: italic">i</tspan> ㄧ ㄭ/∅</text></g>
+    <g transform="translate(864,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">O</text><text class="chip-zero" x="12" y="58">ZeroInit <tspan style="font-style: italic">o</tspan></text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">o</tspan> ㄛ</text></g>
+    <g transform="translate(972,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">P</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">p</tspan> ㄆ</text></g>
+  </g>
+
+  <!-- Keyboard row 2 -->
+  <g transform="translate(160,208)">
+    <g transform="translate(0,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">A</text><text class="chip-zero" x="12" y="58">ZeroInit <tspan style="font-style: italic">a</tspan></text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">a</tspan> ㄚ</text></g>
+    <g transform="translate(108,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">S</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">s</tspan> ㄙ</text><text class="chip-tone" x="12" y="76">Tone 4 ˋ</text></g>
+    <g transform="translate(216,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">D</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">d</tspan> ㄉ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">ao</tspan> ㄠ</text></g>
+    <g transform="translate(324,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">F</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">f</tspan> ㄈ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">(o)u</tspan> ㄡ</text></g>
+    <g transform="translate(432,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">G</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">g</tspan> ㄍ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">ang</tspan> ㄤ</text></g>
+    <g transform="translate(540,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">H</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">h</tspan> ㄏ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">(e)ng</tspan> ㄥ</text></g>
+    <g transform="translate(648,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">J</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">j</tspan> ㄐ</text></g>
+    <g transform="translate(756,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">K</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">k</tspan> ㄎ</text></g>
+    <g transform="translate(864,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">L</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">l</tspan> ㄌ</text><text class="chip-tone" x="12" y="76">Tone 5 ˙</text></g>
+  </g>
+
+  <!-- Keyboard row 3 -->
+  <g transform="translate(268,316)">
+    <g transform="translate(0,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">Z</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">z</tspan> ㄗ</text><text class="chip-tone" x="12" y="76">Tone 2 ˊ</text></g>
+    <g transform="translate(108,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">X</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">x</tspan> ㄒ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">ai</tspan> ㄞ</text></g>
+    <g transform="translate(216,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">C</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">c</tspan> ㄘ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">(e)i</tspan> ㄟ</text></g>
+    <g transform="translate(324,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">V</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">zh</tspan> ㄓ</text><text class="chip-glide" x="12" y="72">Glide <tspan style="font-style: italic">ü</tspan> ㄩ</text><text class="chip-fin" x="12" y="86">Coda <tspan style="font-style: italic">ü</tspan> ㄩ</text></g>
+    <g transform="translate(432,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">B</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">b</tspan> ㄅ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">an</tspan> ㄢ</text></g>
+    <g transform="translate(540,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">N</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">n</tspan> ㄋ</text><text class="chip-fin" x="12" y="76">Coda <tspan style="font-style: italic">(e)n</tspan> ㄣ</text></g>
+    <g transform="translate(648,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">M</text><text class="chip-init" x="12" y="58">Init <tspan style="font-style: italic">m</tspan> ㄇ</text></g>
+  </g>
+
+  <!-- Notes card -->
+  <g transform="translate(60,448)">
+    <rect class="panel" width="1160" height="212" rx="14"/>
+
+    <!-- Rules -->
+    <g transform="translate(24,0)">
+      <text class="panel-title" x="0" y="36">Rules</text>
+      <text class="body" x="0" y="70"><tspan class="code">j/q/x</tspan> implies the <tspan class="it">i</tspan> glide; <tspan class="it">ü</tspan> glide is written <tspan class="code">v</tspan></text>
+      <text class="body" x="0" y="98">Pinyin <tspan class="it">i</tspan> after <tspan class="it">zh/ch/sh/r/z/c/s</tspan> (ㄭ) is input as <tspan class="code">i</tspan></text>
+      <text class="body" x="0" y="126">Bopomofo does not show ㄭ in the current standard</text>
+      <text class="body" x="0" y="154"><tspan class="it">e</tspan> is ㄝ after <tspan class="it">i/ü/y</tspan> or <tspan class="it">j/q/x</tspan>; otherwise ㄜ</text>
+      <text class="body" x="0" y="182">The tone key goes at the end of a syllable, and may be omitted</text>
+    </g>
+
+    <!-- Zero initials -->
+    <g transform="translate(520,0)">
+      <text class="panel-title" x="0" y="36">Zero initials</text>
+      <text class="body" x="0" y="70"><tspan class="it">a/e/o</tspan>: repeat the first letter</text>
+      <text class="body" x="0" y="98"><tspan class="code">yi</tspan> → <tspan class="it">yi</tspan> ㄧ, <tspan class="code">ww</tspan> → <tspan class="it">wu</tspan> ㄨ, <tspan class="code">yv</tspan> → <tspan class="it">yu</tspan> ㄩ</text>
+      <text class="body" x="0" y="126"><tspan class="it">yong</tspan>'s <tspan class="it">yo</tspan> is also input as <tspan class="code">yv</tspan></text>
+      <text class="body" x="0" y="154"><tspan class="code">er</tspan>/<tspan class="code">r</tspan> → ㄦ</text>
+      <text class="body" x="0" y="182"><tspan class="code">eh</tspan> → <tspan class="it">ê</tspan> ㄝ; also <tspan class="it">eng</tspan> ㄥ (prefer ㄝ)</text>
+    </g>
+
+    <!-- Examples -->
+    <g transform="translate(805,0)">
+      <text class="panel-title" x="0" y="36">Examples</text>
+      <text class="code" x="0" y="70">jaq</text><text class="body" x="68" y="70">→</text><text class="it" x="96" y="70">jiā</text><text class="body" x="162" y="70">ㄐㄧㄚˉ</text><text class="body" x="256" y="70">家</text>
+      <text class="code" x="0" y="98">xvhz</text><text class="body" x="68" y="98">→</text><text class="it" x="96" y="98">xióng</text><text class="body" x="162" y="98">ㄒㄩㄥˊ</text><text class="body" x="256" y="98">熊</text>
+      <text class="code" x="0" y="126">hwgr</text><text class="body" x="68" y="126">→</text><text class="it" x="96" y="126">huǎng</text><text class="body" x="162" y="126">ㄏㄨㄤˇ</text><text class="body" x="256" y="126">谎</text>
+      <text class="code" x="0" y="154">riszil</text><text class="body" x="68" y="154">→</text><text class="it" x="96" y="154">rì zi</text><text class="body" x="162" y="154">ㄖˋ ˙ㄗ</text><text class="body" x="256" y="154">日子</text>
+    </g>
+  </g>
+</svg>
