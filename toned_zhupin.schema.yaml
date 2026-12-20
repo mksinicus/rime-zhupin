@@ -4,7 +4,7 @@
 schema:
   schema_id: toned_zhupin
   name: "注拼"
-  version: "3.1"
+  version: "4.0"
   author:
   - mksinicus <marcuszhonggh@foxmail.com>
   description: |
@@ -108,8 +108,8 @@ speller:
   ## 本方案对声调字母的调整
   # 从 derive 换用 xform
   - 'xform/^(.*)1$/$1q/'
-  - 'xform/^(.*)2$/$1z/'
-  - 'xform/^(.*)3$/$1r/'
+  - 'xform/^(.*)2$/$1r/'
+  - 'xform/^(.*)3$/$1z/'
   - 'xform/^(.*)4$/$1s/'
   - 'xform/^(.*)5$/$1l/'
 
@@ -169,8 +169,8 @@ translator:
   - "xlit/aoeiwvxcdfbngh/ㄚㄛㄜㄧㄨㄩㄞㄟㄠㄡㄢㄣㄤㄥ/"
   # 声调（每个音节末尾）
   - "xform/(^|[ '])([^ ']+)q(?=[ ']|$)/$1$2ˉ/"
-  - "xform/(^|[ '])([^ ']+)z(?=[ ']|$)/$1$2ˊ/"
-  - "xform/(^|[ '])([^ ']+)r(?=[ ']|$)/$1$2ˇ/"
+  - "xform/(^|[ '])([^ ']+)r(?=[ ']|$)/$1$2ˊ/"
+  - "xform/(^|[ '])([^ ']+)z(?=[ ']|$)/$1$2ˇ/"
   - "xform/(^|[ '])([^ ']+)s(?=[ ']|$)/$1$2ˋ/"
   - "xform/(^|[ '])([^ ']+)l(?=[ ']|$)/$1˙$2/"
   # 候选词区的转换，根据词典。以 C-S-RET 上屏

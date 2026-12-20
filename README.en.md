@@ -1,6 +1,6 @@
 # rime-zhupin | Rime Zhupin Input Scheme
 
-**Version 3.1** · Schema ID: `toned_zhupin` · License: MIT
+**Version 4.0** · Schema ID: `toned_zhupin` · License: MIT
 
 [中文](README.md)
 
@@ -105,8 +105,8 @@ The _ü_ glide is input as usual, e.g. `jve` _jue_ ㄐㄩㄝ.
 | Key | Tone | Zhuyin example |
 |---|---|---|
 | `q` | 1 (ˉ) | ㄇㄚˉ |
-| `z` | 2 (ˊ) | ㄇㄚˊ |
-| `r` | 3 (ˇ) | ㄇㄚˇ |
+| `r` | 2 (ˊ) | ㄇㄚˊ |
+| `z` | 3 (ˇ) | ㄇㄚˇ |
 | `s` | 4 (ˋ) | ㄇㄚˋ |
 | `l` | 5 / neutral (˙) | ˙ㄇㄚ |
 
@@ -115,8 +115,8 @@ The _ü_ glide is input as usual, e.g. `jve` _jue_ ㄐㄩㄝ.
 Rime inserts a syllable delimiter (usually a space) before applying `preedit_format`. The schema converts each syllable token separately, so Bopomofo is displayed correctly for multi-syllable candidates as well as single syllables.
 
 - `jaq` → ㄐㄧㄚˉ (_jiā_ 家)
-- `xvhz` → ㄒㄩㄥˊ (_xióng_ 熊)
-- `hwgr` → ㄏㄨㄤˇ (_huǎng_ 谎)
+- `xvhr` → ㄒㄩㄥˊ (_xióng_ 熊)
+- `hwgz` → ㄏㄨㄤˇ (_huǎng_ 谎)
 - `riszil` → ㄖˋ ˙ㄗ (_rì zi_ 日子)
 
 Press `C-RET` to commit the preedit text (Bopomofo); `C-S-RET` commits Pinyin.
