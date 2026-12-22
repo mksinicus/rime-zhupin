@@ -1,6 +1,6 @@
 # rime-zhupin | Rime 注拼输入方案
 
-**版本 4.0** · Schema ID: `toned_zhupin` · 许可：MIT
+**版本 4.1** · Schema ID: `toned_zhupin` · 许可：MIT
 
 [English](README.en.md)
 

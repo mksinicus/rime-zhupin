@@ -1,6 +1,6 @@
 # rime-zhupin | Rime Zhupin Input Scheme
 
-**Version 4.0** · Schema ID: `toned_zhupin` · License: MIT
+**Version 4.1** · Schema ID: `toned_zhupin` · License: MIT
 
 [中文](README.md)
 

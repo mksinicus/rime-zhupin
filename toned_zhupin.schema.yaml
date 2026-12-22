@@ -4,7 +4,7 @@
 schema:
   schema_id: toned_zhupin
   name: "注拼"
-  version: "4.0"
+  version: "4.1"
   author:
   - mksinicus <marcuszhonggh@foxmail.com>
   description: |
