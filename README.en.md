@@ -24,7 +24,6 @@ A Rime schema for Mandarin Chinese that splits syllables the way Zhuyin (Bopomof
 
 1. Copy `toned_zhupin.schema.yaml` to your Rime user directory.
 2. Deploy or reload Rime so the new schema is built.
-3. If the `dictionary: terra_pinyin.extended` line is not suitable for your setup, change it to `terra_pinyin` as noted in the schema comments.
 
 ## Keymap
 

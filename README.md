@@ -24,7 +24,6 @@
 
 1. 将 `toned_zhupin.schema.yaml` 复制到 Rime 用户目录。
 2. 重新部署或重载 Rime，使方案生效。
-3. 如果 `dictionary: terra_pinyin.extended` 不适合你的环境，可按 schema 文件中的注释改为 `terra_pinyin`。
 
 ## 键位
 

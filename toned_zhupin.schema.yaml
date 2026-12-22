@@ -114,8 +114,7 @@ speller:
   - 'xform/^(.*)5$/$1l/'
 
 translator:
-  dictionary: terra_pinyin.extended # 如果你有，用这个；如果没有，用下面这行
-  # dictionary: terra_pinyin
+  dictionary: terra_pinyin
   spelling_hints: 5
   prism: toned_zhupin
   # 预编辑区的转换，根据输入码。以 C-RET 上屏
@@ -154,7 +153,7 @@ translator:
   - "xform/(^|[ '])Yi(?=[qzrsl]?(?:[ ']|$))/$1i/"
   - "xform/(^|[ '])Yv/$1v/"
   - "xform/(^|[ '])Ww/$1w/"
-  # zhi / chi / shi / ri / zi / ci / si 的舌尖元音 i 不另写 ㄧ
+  # zhi / chi / shi / ri / zi / ci / si 的舌尖元音 i 不另写 ㄭ
   - "xform/(^|[ '])([VIURZCS])i(?=[qzrsl]?(?:[ ']|$))/$1$2/"
   # j / q / x 隐含的 i 介音
   - "xform/(^|[ '])([JQX])([adfbngh])/$1$2i$3/"
@@ -174,7 +173,7 @@ translator:
   - "xform/(^|[ '])([^ ']+)s(?=[ ']|$)/$1$2ˋ/"
   - "xform/(^|[ '])([^ ']+)l(?=[ ']|$)/$1˙$2/"
   # 候选词区的转换，根据词典。以 C-S-RET 上屏
-  # Copied from terra_pinyin, original author: 佛振 <chen.sst@gmail.com>
+  # comment_format copied from terra_pinyin, original author: 佛振 <chen.sst@gmail.com>
   comment_format:
   - xform ([aeiou])(ng?|r)([1234]) $1$3$2
   - xform ([aeo])([iuo])([1234]) $1$3$2
@@ -206,7 +205,7 @@ translator:
   - xform/eh[0-5]?/ê/
   - xform/([a-z]+)[0-5]/$1/
 
-# 取消了反查功能，我不想被占用 `
+# 默认取消了反查功能，用家有需要可以参考其他方案的反查打 patch
 reverse_lookup: Null
 
 punctuator:
@@ -215,6 +214,3 @@ punctuator:
 key_binder:
   import_preset: default
 
-# 个人习惯只留5个候选，如不合用家习惯请随意修改或删除下面部分
-menu:
-  page_size: 5
