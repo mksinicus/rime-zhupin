@@ -156,7 +156,9 @@ Examples:
 | `hwgz` | ㄏㄨㄤˇ | _huǎng_ | _hoang_ | hwgz | 谎 |
 | `riszil` | ㄖˋ ˙ㄗ | _rì zi_ | _ryh tzy_ | ris zil | 日子 |
 
-`romatzyh` shows untoned characters or neutral-tone characters in their basic form. In `zhupin_toneless`, the Pinyin preedit has no tone marks.
+- Preedit conversion prioritizes reflecting the input code and giving users more ways to commit text. Therefore, although the current Zhuyin standard does not mark the first tone (ˉ), it still appears in the converted result; likewise, although 不 remains in its basic form *bu* in Gwoyeu Romatzyh, the converted result still follows the actual input code (e.g. `bus` → *buh*).
+- `romatzyh` presents untoned characters or neutral-tone characters in their basic form.
+- In `zhupin_toneless`, the Pinyin preedit has no tone marks.
 
 Press `C-RET` to commit the preedit text; `C-S-RET` commits the Pinyin of the currently selected candidate.
 
