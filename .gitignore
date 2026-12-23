@@ -3,7 +3,12 @@
 copy-to*
 frequen*
 rime_user_dir
-*.tar.gz
-*.zip
+ref/
+.venv/
+__pycache__/
+dist/
 keymap.png
 keymap-en.png
+TODO.md
+RELEASE-NOTES.md
+

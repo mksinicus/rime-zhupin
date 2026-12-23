@@ -27,7 +27,7 @@
     <g transform="translate(0,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">Q</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">q</tspan> ㄑ</text><text class="chip-tone" x="12" y="76">调 1 ˉ</text></g>
     <g transform="translate(108,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">W</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">w</tspan> ㄨ</text><text class="chip-glide" x="12" y="72">介 <tspan style="font-style: italic">u</tspan> ㄨ</text><text class="chip-fin" x="12" y="86">韵 <tspan style="font-style: italic">u</tspan> ㄨ</text></g>
     <g transform="translate(216,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">E</text><text class="chip-zero" x="12" y="58">零 <tspan style="font-style: italic">e</tspan></text><text class="chip-fin" x="12" y="76">韵 <tspan style="font-style: italic">e</tspan> ㄜ <tspan style="font-style: italic">ê</tspan> ㄝ</text></g>
-    <g transform="translate(324,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">R</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">r</tspan> ㄖ</text><text class="chip-fin" x="12" y="72">韵 <tspan style="font-style: italic">er/r</tspan> ㄦ</text><text class="chip-tone" x="12" y="86">调 2 ˊ</text></g>
+    <g transform="translate(324,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">R</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">r</tspan> ㄖ</text><text class="chip-fin" x="12" y="72">韵 <tspan style="font-style: italic">er</tspan> ㄦ</text><text class="chip-tone" x="12" y="86">调 2 ˊ</text></g>
     <g transform="translate(432,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">T</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">t</tspan> ㄊ</text></g>
     <g transform="translate(540,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">Y</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">y</tspan> ㄧ</text></g>
     <g transform="translate(648,0)"><rect class="key" width="96" height="96" rx="12"/><text class="keyletter" x="14" y="34">U</text><text class="chip-init" x="12" y="58">声 <tspan style="font-style: italic">sh</tspan> ㄕ</text></g>
@@ -80,7 +80,7 @@
       <text class="body" x="0" y="70">拼音以 <tspan class="it">a</tspan>/<tspan class="it">e</tspan>/<tspan class="it">o</tspan> 开头：重复首字母作零声母</text>
       <text class="body" x="0" y="98"><tspan class="code">yi</tspan> → <tspan class="it">yi</tspan> ㄧ、<tspan class="code">ww</tspan> → <tspan class="it">wu</tspan> ㄨ、<tspan class="code">yv</tspan> → <tspan class="it">yu</tspan> ㄩ</text>
       <text class="body" x="0" y="126"><tspan class="it">yong</tspan> 中的 <tspan class="it">yo</tspan> 也以 <tspan class="code">yv</tspan> 输入</text>
-      <text class="body" x="0" y="154"><tspan class="code">er</tspan>/<tspan class="code">r</tspan> → ㄦ</text>
+      <text class="body" x="0" y="154"><tspan class="code">er</tspan>/<tspan class="code">erl</tspan> → ㄦ；<tspan class="code">r</tspan> 只作声母 ㄖ</text>
       <text class="body" x="0" y="182"><tspan class="code">eh</tspan> → <tspan class="it">ê</tspan> ㄝ；也作零声母 <tspan class="it">eng</tspan> ㄥ，优先 ㄝ</text>
     </g>
 
@@ -91,6 +91,7 @@
       <text class="code" x="0" y="98">xvhr</text><text class="body" x="68" y="98">→</text><text class="it" x="96" y="98">xióng</text><text class="body" x="162" y="98">ㄒㄩㄥˊ</text><text class="body" x="256" y="98">熊</text>
       <text class="code" x="0" y="126">hwgz</text><text class="body" x="68" y="126">→</text><text class="it" x="96" y="126">huǎng</text><text class="body" x="162" y="126">ㄏㄨㄤˇ</text><text class="body" x="256" y="126">谎</text>
       <text class="code" x="0" y="154">riszil</text><text class="body" x="68" y="154">→</text><text class="it" x="96" y="154">rì zi</text><text class="body" x="162" y="154">ㄖˋ ˙ㄗ</text><text class="body" x="256" y="154">日子</text>
+      <text class="code" x="0" y="182" style="font-size:12px">uqrsksls</text><text class="body" x="68" y="182">→</text><text class="body" x="96" y="182">生日快乐（声母 + 声调简写）</text>
     </g>
   </g>
 </svg>

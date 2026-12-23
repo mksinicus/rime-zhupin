@@ -1,0 +1,127 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: zhupin_toneless
+  name: "注拼（無聲調）"
+  version: "4.2"
+  author:
+  - mksinicus <marcuszhonggh@foxmail.com>
+  description: |
+    模仿注音體系音節劃分方式的輸入方案，使用朙月拼音提供的無聲調詞庫。
+
+switches:
+- name: ascii_mode
+  reset: 0
+  states: [ 中文, 西文 ]
+- name: full_shape
+  states: [ 半角, 全角 ]
+- name: simplification
+  states: [ 漢字, 汉字 ]
+- name: ascii_punct
+  states: [ 。，, ．， ]
+
+engine:
+  processors:
+  - ascii_composer
+  - recognizer
+  - key_binder
+  - speller
+  - punctuator
+  - selector
+  - navigator
+  - express_editor
+  segmentors:
+  - ascii_segmentor
+  - matcher
+  - abc_segmentor
+  - punct_segmentor
+  - fallback_segmentor
+  translators:
+  - punct_translator
+  - reverse_lookup_translator
+  - script_translator
+  filters:
+  - reverse_lookup_filter
+  - simplifier
+  - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  initials: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  algebra:
+  # wong 归一到 weng
+  - xform/^wong$/weng/
+  # 零声母补首字母
+  - xform/^([aoe])([ioun])$/$1$1$2/
+  - xform/^([aoe])(ng)?$/$1$1$2/
+  # 像常见的双拼方案一样，用 u i v 表示 zh ch sh (ㄓㄔㄕ)
+  - xform/^sh/U/
+  - xform/^ch/I/
+  - xform/^zh/V/
+  # 处理韵母
+  - xform/(.)ai$/$1X/
+  - xform/(.)ei$/$1C/
+  - xform/(.)ao$/$1D/
+  - xform/(.)ou$/$1F/
+  - xform/(.)an$/$1B/
+  - xform/(.)en$/$1N/
+  - xform/(.)ang$/$1G/
+  - xform/(.)eng$/$1H/
+  # 处理带介母的字，顺序需要注意（iong 在 ong 前）
+  - xform/([jqxy])iu$/$1F/
+  - xform/([jqxy])in$/$1N/
+  - xform/([jqxy])ing$/$1H/
+  - xform/([jqxy])i(.)$/$1$2/
+  # 韵母 ü 用 v
+  - xform/([jqxy])u$/$1V/
+  - xform/([jqxy])u(.)$/$1V$2/
+  - xform/([jqx])iong$/$1VH/
+  - xform/^yong$/YVH/
+  - xform/ong$/WH/
+  - xform/iu$/IF/
+  - xform/in$/IN/
+  - xform/ing$/IH/
+  # 韵母 u map 到 w
+  - xform/u$/W/
+  - xform/ui$/WC/
+  - xform/uang$/WG/
+  - xform/u(.)$/W$1/
+  # 临时标记小写化
+  - xlit/QWRTYUIOPSDFGHJKLZXCVBNM/qwrtyuiopsdfghjklzxcvbnm/
+  # 不用完整输入码也能出字
+  - abbrev/^(.).+$/$1/
+
+# 预编辑区显示格式；在 custom 里 patch translator/preedit_format 切换
+preedit_formats:
+  bopomofo:
+    __patch:
+      - zhupin_preedit:/decode_ascii
+      - zhupin_preedit:/ascii_to_bopomofo
+  raw: []
+  pinyin:
+    __patch:
+      - zhupin_preedit:/decode_ascii
+      - zhupin_preedit:/ascii_to_pinyin
+
+translator:
+  dictionary: luna_pinyin
+  spelling_hints: 5
+  prism: zhupin_toneless
+  preedit_format:
+    __include: zhupin_toneless.schema.yaml:/preedit_formats/bopomofo
+  # 候选词区的转换，根据词典（朙月拼音无调拼写）
+  comment_format:
+  - "xform/(^| )wong/$1weng/"
+  - xform/([nljqxy])v/$1ü/
+
+# 默认关闭反查；需要时参考 terra_pinyin 的 schema，用 patch 开启
+reverse_lookup: Null
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+

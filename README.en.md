@@ -1,29 +1,46 @@
 # rime-zhupin | Rime Zhupin Input Scheme
 
-**Version 4.1** · Schema ID: `toned_zhupin` · License: MIT
+**Version 4.2** · License: MIT
 
 [中文](README.md)
 
 A Rime schema for Mandarin Chinese that splits syllables the way Zhuyin (Bopomofo) does, using a QWERTY keymap inspired by Double Pinyin (Shuangpin). Unlike Double Pinyin, syllables with an _i_, _u_, or _ü_ glide require three keypresses (for example, _zhuang_, _xian_, _lüe_).
 
+## Schemes
+
+| Schema ID | Name | Dictionary | Notes |
+|---|---|---|---|
+| `zhupin` | 注拼 | `terra_pinyin` | Tone input available (previously `toned_zhupin`) |
+| `zhupin_toneless` | 注拼（無聲調） | `luna_pinyin` | Toneless full-spelling variant |
+
 ## Features
 
 - **Zhuyin-style syllable structure**: initials, glides, and finals are separated in a phonologically natural way.
-- **Bopomofo preedit display**: the preedit area shows Bopomofo symbols while you type, including multi-syllable input.
-- **Tone input**: tones are entered with a final key (`q`, `r`, `z`, `s`, `l`).
-- **Based on [terra_pinyin](https://github.com/rime/rime-terra-pinyin)**: uses the `terra_pinyin` dictionary for toned words and phrases, and shares the `terra_pinyin` user dictionary.
+- **Multiple preedit formats**: `bopomofo`, `raw`, `pinyin`, and `romatzyh` (`zhupin` only), switchable with a patch.
+- **Tone input** (`zhupin`): tones are entered with a final key (`q`, `r`, `z`, `s`, `l`).
+- **Based on [terra_pinyin](https://github.com/rime/rime-terra-pinyin)**: uses the `terra_pinyin` dictionary for toned words and phrases, and shares the `terra_pinyin` user dictionary. `zhupin_toneless` uses the `luna_pinyin` dictionary.
 - **Position-aware keymap**: a key's role (initial, final, tone, or zero-initial marker) is determined by its position in the syllable.
+- **Abbreviations**: initials + tone abbreviations, and initial abbreviations separated with the syllable delimiter `'`.
 
 ## Installation
 
 ### Dependencies
 
-- [terra_pinyin](https://github.com/rime/rime-terra-pinyin)
+- `zhupin` requires [terra_pinyin](https://github.com/rime/rime-terra-pinyin)
+- `zhupin_toneless` requires [luna_pinyin](https://github.com/rime/rime-luna-pinyin)
+
+Both `terra_pinyin` and `luna_pinyin` ship with most Rime distributions, but their versions may not be up to date.
+
+### Files to install
+
+- `zhupin.schema.yaml`, `zhupin_toneless.schema.yaml` (pick what you need)
+- `zhupin_preedit.yaml` (shared preedit rules used by both schemes; without it, the preedit area will not display properly)
 
 ### Usage
 
-1. Copy `toned_zhupin.schema.yaml` to your Rime user directory.
-2. Deploy or reload Rime so the new schema is built.
+1. Copy the files above to your Rime user directory and add the schemes to the enabled schema list.
+2. Deploy or reload Rime so the new schemas are built.
+3. Select `注拼` or `注拼（無聲調）` from the schema list.
 
 ## Keymap
 
@@ -39,7 +56,7 @@ A Rime schema for Mandarin Chinese that splits syllables the way Zhuyin (Bopomof
 
 Syllables beginning with _yu_, and the _yo_ in _yong_, are input as `yv`. Other initials are the same as in standard Pinyin.
 
-For Pinyin syllables beginning with _a_, _e_, or _o_, repeat the first letter as the "initial". `eh` is both `ê` (ㄝ) and zero-initial `eng` (ㄥ); syllables in ㄥ are rare, so this overlap is accepted, preferring ㄝ.
+For Pinyin syllables beginning with _a_, _e_, or _o_, repeat the first letter as the "initial". `eh` is both _ê_ (ㄝ) and zero-initial _eng_ (ㄥ); syllables in ㄥ are rare, so this overlap is accepted, preferring ㄝ.
 
 ### Finals
 
@@ -58,10 +75,11 @@ For Pinyin syllables beginning with _a_, _e_, or _o_, repeat the first letter as
 | `g` | _ang_ | ㄤ |
 | `h` | _eng_ | ㄥ |
 | `er` | _er_ | ㄦ |
-| `r` | _r_ | ㄦ |
 | `i` | _i_ | ㄧ |
 | `w` | _u_ | ㄨ |
 | `v` | _ü_ | ㄩ |
+
+_er_ or erhua _r_ (ㄦ) syllables are uniformly input as `er`, optionally with a tone, e.g. neutral tone `erl`.
 
 ### Glide combinations
 
@@ -109,16 +127,89 @@ The _ü_ glide is input as usual, e.g. `jve` _jue_ ㄐㄩㄝ.
 | `s` | 4 (ˋ) | ㄇㄚˋ |
 | `l` | 5 / neutral (˙) | ˙ㄇㄚ |
 
+### Abbreviations
+
+- **Initial + tone**: omit the final and type only the initial and tone. For example, `uqrsksls` → 生日快乐.
+- **Delimiter abbreviation**: separate initials with `'`, e.g. `u'r'k'l'` → 生日快乐.
+
 ## Preedit display
 
-Rime inserts a syllable delimiter (usually a space) before applying `preedit_format`. The schema converts each syllable token separately, so Bopomofo is displayed correctly for multi-syllable candidates as well as single syllables.
+Rime inserts a syllable delimiter (usually a space) before applying `preedit_format`. The schema converts each syllable token separately, so the display is correct for multi-syllable candidates as well as single syllables.
 
-- `jaq` → ㄐㄧㄚˉ (_jiā_ 家)
-- `xvhr` → ㄒㄩㄥˊ (_xióng_ 熊)
-- `hwgz` → ㄏㄨㄤˇ (_huǎng_ 谎)
-- `riszil` → ㄖˋ ˙ㄗ (_rì zi_ 日子)
+The preedit area supports four formats (`zhupin_toneless` does not provide `romatzyh`):
 
-Press `C-RET` to commit the preedit text (Bopomofo); `C-S-RET` commits Pinyin.
+| Format | Description |
+|---|---|
+| `bopomofo` | Bopomofo |
+| `pinyin` | Pinyin |
+| `romatzyh` | Gwoyeu Romatzyh |
+| `raw` | Raw input code |
+
+The default is `bopomofo`.
+
+Examples:
+
+| Input | Bopomofo | Pinyin | Gwoyeu Romatzyh | Raw input | Hanzi |
+|---|---|---|---|---|---|
+| `jaq` | ㄐㄧㄚˉ | _jiā_ | _jia_ | jaq | 家 |
+| `xvhr` | ㄒㄩㄥˊ | _xióng_ | _shyong_ | xvhr | 熊 |
+| `hwgz` | ㄏㄨㄤˇ | _huǎng_ | _hoang_ | hwgz | 谎 |
+| `riszil` | ㄖˋ ˙ㄗ | _rì zi_ | _ryh tzy_ | ris zil | 日子 |
+
+`romatzyh` shows untoned characters or neutral-tone characters in their basic form. In `zhupin_toneless`, the Pinyin preedit has no tone marks.
+
+Press `C-RET` to commit the preedit text; `C-S-RET` commits the Pinyin of the currently selected candidate.
+
+## Custom patches
+
+### Switching the preedit format
+
+Only `translator/preedit_format` needs to be patched. To use Gwoyeu Romatzyh in `zhupin`, create `zhupin.custom.yaml` in your user directory:
+
+```yaml
+patch:
+  translator/preedit_format:
+    __include: zhupin.schema.yaml:/preedit_formats/romatzyh
+```
+
+For `zhupin_toneless`, create `zhupin_toneless.custom.yaml` instead:
+
+```yaml
+patch:
+  translator/preedit_format:
+    __include: zhupin_toneless.schema.yaml:/preedit_formats/pinyin
+```
+
+Replace `romatzyh` / `pinyin` with `bopomofo` or `raw` to switch to another format. Delete the patch to return to the default (`bopomofo`). Redeploy after changing it.
+
+### Enabling reverse lookup
+
+Reverse lookup is disabled by default (`reverse_lookup: Null`), while `reverse_lookup_translator` and `reverse_lookup_filter` remain in place. To enable it, refer to the `reverse_lookup` configuration in `terra_pinyin.schema.yaml` and turn it on with a patch. For example, add this to `zhupin.custom.yaml`:
+
+```yaml
+patch:
+  reverse_lookup:
+    __include: terra_pinyin.schema.yaml:/reverse_lookup
+  "recognizer/patterns/reverse_lookup": "`[a-z]*'?$"
+```
+
+This enables stroke-order reverse lookup with `` ` `` (`terra_pinyin` uses the `stroke` dictionary). For another reverse-lookup dictionary, copy its corresponding `reverse_lookup` block and `recognizer/patterns/reverse_lookup`.
+
+### Other common patch examples
+
+```yaml
+# Rime schema
+# encoding: utf-8
+
+patch:
+  "translator/dictionary": terra_pinyin.extended
+  "switches/@2/reset": 1
+  menu/page_size: 5
+```
+
+- `translator/dictionary`: use the custom `terra_pinyin.extended` dictionary.
+- `switches/@2/reset`: default the third switch (`simplification`) to Simplified Chinese.
+- `menu/page_size`: show 5 candidates per page.
 
 ## License
 
@@ -126,4 +217,6 @@ Licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Credits
 
-This schema is heavily inspired by zaqzrh's [Tone-double_pinyin](https://github.com/zaqzrh/Tone-double_pinyin/) schema. I would like to fork it, but since it does not provide a license, I didn't risk doing so.
+This schema is heavily inspired by zaqzrh's [Tone-double_pinyin](https://github.com/zaqzrh/Tone-double_pinyin/) schema.
+
+The initial + tone abbreviation input method in `zhupin` was inspired by [double-bopomo](https://github.com/imper0502/rime-double-bopomo/), but its implementation was not referenced.

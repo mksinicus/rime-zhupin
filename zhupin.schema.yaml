@@ -2,9 +2,9 @@
 # encoding: utf-8
 
 schema:
-  schema_id: toned_zhupin
+  schema_id: zhupin
   name: "注拼"
-  version: "4.1"
+  version: "4.2"
   author:
   - mksinicus <marcuszhonggh@foxmail.com>
   description: |
@@ -51,13 +51,15 @@ engine:
   - uniquifier
 
 speller:
-  alphabet: zyxwvutsrqponmlkjihgfedcba
-  initials: zyxwvutsrqponmlkjihgfedcba
+  alphabet: "zyxwvutsrqponmlkjihgfedcba"
+  initials: "zyxwvutsrqponmlkjihgfedcba"
   delimiter: " '"
   algebra:
+  # wong 归一到 weng
+  - xform/^wong([0-5])$/weng$1/
+  # 轻声儿化统一写作 er，避免与声母 r 混淆
+  - xform/^r5$/er5/
   # 给双元音的第一个元音字母增加重复的变种，喂给下面第一条规则
-  # 使用 derive 来保持例如通过 ai 也可以和 ax 一样输入拼音 ai 的能力
-  # 2.0 打算取消这一点了，所以换成 xform
   - xform/^([aoe])([ioun])([0-5])$/$1$1$2$3/
   ## 拆音节
   # 让拼音的零声母字以首字母作为“声母”，带来更流畅的连续输入音节划分（？）
@@ -77,12 +79,12 @@ speller:
   - xform/(.)eng([0-5])$/$1H$2/
   # 处理带介母的字，在拼音中做了一定的缩写
   # 顺序需要注意，比如 iong 要在 ong 前被处理。
-  # v2.0: 使带介母的字中 [jqxy] 等于 [jqxy]i，不影响 [jqxy]i 单音节
+  # [jqxy] 默认带 i 介音，不影响 [jqxy]i 单音节
   - xform/([jqxy])iu([0-5])$/$1F$2/
   - xform/([jqxy])in([0-5])$/$1N$2/
   - xform/([jqxy])ing([0-5])$/$1H$2/
   - xform/([jqxy])i(.)([0-5])$/$1$2$3/
-  # v3.0: 把韵母 ü 用 v
+  # 韵母 ü 用 v
   - xform/([jqxy])u([0-5])$/$1V$2/
   - xform/([jqxy])u(.)([0-5])$/$1V$2$3/
   - xform/([jqx])iong([0-5])$/$1VH$2/
@@ -91,21 +93,21 @@ speller:
   - xform/iu([0-5])$/IF$1/
   - xform/in([0-5])$/IN$1/
   - xform/ing([0-5])$/IH$1/
-  # v3.0: 把韵母 u map 到 w
+  # 韵母 u 用 w
   - xform/u([0-5])$/W$1/
   - xform/ui([0-5])$/WC$1/
   - xform/uang([0-5])$/WG$1/
   - xform/u(.)([0-5])$/W$1$2/
   # 最后把上面的临时标记小写化
   - xlit/QWRTYUIOPSDFGHJKLZXCVBNM/qwrtyuiopsdfghjklzxcvbnm/
-  ## 以下几行是地球拼音方案本来就有的，我也解释一下
+  ## 生活质量部分：
   # 不用完整输入码也能出字
   - abbrev/^(.).+$/$1/
+  # 声母 + 声调简拼
+  - abbrev/^([a-z])(.+)([0-5])$/$1$3/
   # 不带声调也能输入
   - derive/^([a-z]+)[0-5]$/$1/
-  # 把声调 map 到键盘上。对地球拼音的改变在于不用 `/` 了
-  # - 'xlit 1234 -;<\'
-  ## 本方案对声调字母的调整
+  ## 声调
   # 从 derive 换用 xform
   - 'xform/^(.*)1$/$1q/'
   - 'xform/^(.*)2$/$1r/'
@@ -113,68 +115,32 @@ speller:
   - 'xform/^(.*)4$/$1s/'
   - 'xform/^(.*)5$/$1l/'
 
+# 预编辑区显示格式；在 custom 里 patch translator/preedit_format 切换
+preedit_formats:
+  bopomofo:
+    __patch:
+      - zhupin_preedit:/decode_ascii
+      - zhupin_preedit:/ascii_to_bopomofo
+  raw: []
+  pinyin:
+    __patch:
+      - zhupin_preedit:/decode_ascii
+      - zhupin_preedit:/ascii_to_pinyin
+  romatzyh:
+    __patch:
+      - zhupin_preedit:/decode_ascii
+      - zhupin_preedit:/ascii_to_romatzyh
+
 translator:
   dictionary: terra_pinyin
   spelling_hints: 5
-  prism: toned_zhupin
-  # 预编辑区的转换，根据输入码。以 C-RET 上屏
-  # Rime 会在 preedit 串中用空格（或用户输入的 '）自动分隔音节；
-  # 以下规则按音节 token 局部处理，因此多音节也能转换。
+  prism: zhupin
   preedit_format:
-  # 特殊 token：er / r / eh（需先处理，避免 e 被当成零声母韵母）
-  - "xform/(^|[ '])er(?=[qzrsl]?(?:[ ']|$))/$1ㄦ/"
-  - "xform/(^|[ '])r(?=[qzrsl]?(?:[ ']|$))/$1ㄦ/"
-  - "xform/(^|[ '])eh(?=[qzrsl]?(?:[ ']|$))/$1ㄝ/"
-  # 把每个音节开头的声母换成大写临时占位符
-  - "xform/(^|[ '])b/$1B/"
-  - "xform/(^|[ '])p/$1P/"
-  - "xform/(^|[ '])m/$1M/"
-  - "xform/(^|[ '])f/$1F/"
-  - "xform/(^|[ '])d/$1D/"
-  - "xform/(^|[ '])t/$1T/"
-  - "xform/(^|[ '])n/$1N/"
-  - "xform/(^|[ '])l/$1L/"
-  - "xform/(^|[ '])g/$1G/"
-  - "xform/(^|[ '])k/$1K/"
-  - "xform/(^|[ '])h/$1H/"
-  - "xform/(^|[ '])j/$1J/"
-  - "xform/(^|[ '])q/$1Q/"
-  - "xform/(^|[ '])x/$1X/"
-  - "xform/(^|[ '])v/$1V/"
-  - "xform/(^|[ '])i/$1I/"
-  - "xform/(^|[ '])u/$1U/"
-  - "xform/(^|[ '])r/$1R/"
-  - "xform/(^|[ '])z/$1Z/"
-  - "xform/(^|[ '])c/$1C/"
-  - "xform/(^|[ '])s/$1S/"
-  - "xform/(^|[ '])y/$1Y/"
-  - "xform/(^|[ '])w/$1W/"
-  # y / w 开头的整体认读或合口呼特殊情况
-  - "xform/(^|[ '])Yi(?=[qzrsl]?(?:[ ']|$))/$1i/"
-  - "xform/(^|[ '])Yv/$1v/"
-  - "xform/(^|[ '])Ww/$1w/"
-  # zhi / chi / shi / ri / zi / ci / si 的舌尖元音 i 不另写 ㄭ
-  - "xform/(^|[ '])([VIURZCS])i(?=[qzrsl]?(?:[ ']|$))/$1$2/"
-  # j / q / x 隐含的 i 介音
-  - "xform/(^|[ '])([JQX])([adfbngh])/$1$2i$3/"
-  - "xform/(^|[ '])([JQX])e/$1$2ie/"
-  # e 在 i / ü / y 后读 ㄝ
-  - "xform/([iv])e/$1ㄝ/"
-  - "xform/(^|[ '])Ye/$1Yㄝ/"
-  # 零声母 a / e / o 的重复首字母只是占位符
-  - "xform/(^|[ '])([aoe])(?=[aoeiwvxcdfbngh])/$1/"
-  # 韵母/声母统一映射为注音符号
-  - "xlit/BPMFDTNLGKHJQXVIURZCSYW/ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨ/"
-  - "xlit/aoeiwvxcdfbngh/ㄚㄛㄜㄧㄨㄩㄞㄟㄠㄡㄢㄣㄤㄥ/"
-  # 声调（每个音节末尾）
-  - "xform/(^|[ '])([^ ']+)q(?=[ ']|$)/$1$2ˉ/"
-  - "xform/(^|[ '])([^ ']+)r(?=[ ']|$)/$1$2ˊ/"
-  - "xform/(^|[ '])([^ ']+)z(?=[ ']|$)/$1$2ˇ/"
-  - "xform/(^|[ '])([^ ']+)s(?=[ ']|$)/$1$2ˋ/"
-  - "xform/(^|[ '])([^ ']+)l(?=[ ']|$)/$1˙$2/"
+    __include: zhupin.schema.yaml:/preedit_formats/bopomofo
   # 候选词区的转换，根据词典。以 C-S-RET 上屏
   # comment_format copied from terra_pinyin, original author: 佛振 <chen.sst@gmail.com>
   comment_format:
+  - "xform/(^| )wong([0-5]?)/$1weng$2/"
   - xform ([aeiou])(ng?|r)([1234]) $1$3$2
   - xform ([aeo])([iuo])([1234]) $1$3$2
   - xform a1 ā
@@ -202,10 +168,14 @@ translator:
   - xform v3 ǚ
   - xform v4 ǜ
   - xform/([nljqxy])v/$1ü/
-  - xform/eh[0-5]?/ê/
+  - xform/eh1/ê̄/
+  - xform/eh2/ế/
+  - xform/eh3/ê̌/
+  - xform/eh4/ề/
+  - xform/eh[05]?/ê/
   - xform/([a-z]+)[0-5]/$1/
 
-# 默认取消了反查功能，用家有需要可以参考其他方案的反查打 patch
+# 默认关闭反查；需要时参考 terra_pinyin 的 schema，用 patch 开启
 reverse_lookup: Null
 
 punctuator:
@@ -213,4 +183,3 @@ punctuator:
 
 key_binder:
   import_preset: default
-
