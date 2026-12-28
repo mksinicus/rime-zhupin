@@ -128,13 +128,9 @@ def data_size(struct):
 def load_librime():
     path = os.environ.get("RIME_LIB")
     if not path:
-        for candidate in (
-            "/usr/lib/x86_64-linux-gnu/librime.so.1.7.3",
-            "/usr/lib/x86_64-linux-gnu/librime.so.1",
-        ):
-            if os.path.exists(candidate):
-                path = candidate
-                break
+        candidate = "/usr/lib/x86_64-linux-gnu/librime.so.1"
+        if os.path.exists(candidate):
+            path = candidate
     if not path:
         path = ctypes.util.find_library("rime")
     if not path:
@@ -210,7 +206,7 @@ def load_syllables(dict_path):
     return sorted(sylls)
 
 
-def build_user_dir(shared_data):
+def build_user_dir():
     tmp = tempfile.TemporaryDirectory(prefix="zhupin-bench-")
     user_dir = Path(tmp.name)
     for name in ("zhupin.schema.yaml", "zhupin_toneless.schema.yaml", "zhupin_preedit.yaml"):
@@ -237,9 +233,6 @@ def collect_preedit(user_dir, shared_data, schema, codes):
     traits.data_size = data_size(RimeTraits)
     traits.shared_data_dir = str(shared_data).encode()
     traits.user_data_dir = str(user_dir).encode()
-    traits.distribution_name = b"Rime"
-    traits.distribution_code_name = b"rime"
-    traits.distribution_version = b"1.7.3"
     traits.app_name = b"zhupin_benchmark"
     traits.min_log_level = 0
     api.setup(C.byref(traits))
@@ -290,7 +283,7 @@ def main():
         if code[-1] in "qrzsl":
             expected[code[:-1]].add(normalize_expected(syll)[:-1])
 
-    tmp, user_dir = build_user_dir(args.shared_data)
+    tmp, user_dir = build_user_dir()
     try:
         got = collect_preedit(user_dir, args.shared_data, args.schema, sorted(expected))
     finally:
