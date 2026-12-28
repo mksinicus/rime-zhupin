@@ -30,11 +30,11 @@ class RimeTraits(C.Structure):
         ("distribution_code_name", C.c_char_p),
         ("distribution_version", C.c_char_p),
         ("app_name", C.c_char_p),
-        ("log_dir", C.c_char_p),
-        ("modules", C.c_void_p),
+        ("modules", C.POINTER(C.c_char_p)),
         ("min_log_level", C.c_int),
-        ("log_level", C.c_int),
-        ("enable_redirect_stdout", C.c_int),
+        ("log_dir", C.c_char_p),
+        ("prebuilt_data_dir", C.c_char_p),
+        ("staging_dir", C.c_char_p),
     ]
 
 
@@ -78,6 +78,53 @@ class RimeContext(C.Structure):
     ]
 
 
+class RimeApi(C.Structure):
+    # rime_api.h 的 RimeApi 前缀。未调用的函数也要保留原来的位置。
+    _fields_ = [
+        ("data_size", C.c_int),
+        ("setup", C.CFUNCTYPE(None, C.POINTER(RimeTraits))),
+        ("set_notification_handler", C.c_void_p),
+        ("initialize", C.CFUNCTYPE(None, C.POINTER(RimeTraits))),
+        ("finalize", C.CFUNCTYPE(None)),
+        ("start_maintenance", C.CFUNCTYPE(C.c_int, C.c_int)),
+        ("is_maintenance_mode", C.c_void_p),
+        ("join_maintenance_thread", C.CFUNCTYPE(None)),
+        ("deployer_initialize", C.c_void_p),
+        ("prebuild", C.c_void_p),
+        ("deploy", C.c_void_p),
+        ("deploy_schema", C.c_void_p),
+        ("deploy_config_file", C.c_void_p),
+        ("sync_user_data", C.c_void_p),
+        ("create_session", C.CFUNCTYPE(C.c_size_t)),
+        ("find_session", C.c_void_p),
+        ("destroy_session", C.CFUNCTYPE(C.c_int, C.c_size_t)),
+        ("cleanup_stale_sessions", C.c_void_p),
+        ("cleanup_all_sessions", C.c_void_p),
+        ("process_key", C.CFUNCTYPE(C.c_int, C.c_size_t, C.c_int, C.c_int)),
+        ("commit_composition", C.c_void_p),
+        ("clear_composition", C.CFUNCTYPE(None, C.c_size_t)),
+        ("get_commit", C.c_void_p),
+        ("free_commit", C.c_void_p),
+        ("get_context", C.CFUNCTYPE(C.c_int, C.c_size_t, C.POINTER(RimeContext))),
+        ("free_context", C.CFUNCTYPE(C.c_int, C.POINTER(RimeContext))),
+        ("get_status", C.c_void_p),
+        ("free_status", C.c_void_p),
+        ("set_option", C.c_void_p),
+        ("get_option", C.c_void_p),
+        ("set_property", C.c_void_p),
+        ("get_property", C.c_void_p),
+        ("get_schema_list", C.c_void_p),
+        ("free_schema_list", C.c_void_p),
+        ("get_current_schema", C.c_void_p),
+        ("select_schema", C.CFUNCTYPE(C.c_int, C.c_size_t, C.c_char_p)),
+    ]
+
+
+def data_size(struct):
+    # RIME_STRUCT_INIT 不计开头的 data_size 字段。
+    return C.sizeof(struct) - C.sizeof(C.c_int)
+
+
 def load_librime():
     path = os.environ.get("RIME_LIB")
     if not path:
@@ -93,21 +140,8 @@ def load_librime():
     if not path:
         raise RuntimeError("cannot find librime; set RIME_LIB")
     lib = C.CDLL(path)
-    lib.RimeSetup.argtypes = [C.POINTER(RimeTraits)]
-    lib.RimeInitialize.argtypes = [C.POINTER(RimeTraits)]
-    lib.RimeStartMaintenance.argtypes = [C.c_int]
-    lib.RimeSelectSchema.argtypes = [C.c_size_t, C.c_char_p]
-    lib.RimeSelectSchema.restype = C.c_int
-    lib.RimeCreateSession.restype = C.c_size_t
-    lib.RimeProcessKey.argtypes = [C.c_size_t, C.c_int, C.c_int]
-    lib.RimeProcessKey.restype = C.c_int
-    lib.RimeGetContext.argtypes = [C.c_size_t, C.POINTER(RimeContext)]
-    lib.RimeGetContext.restype = C.c_int
-    lib.RimeFreeContext.argtypes = [C.POINTER(RimeContext)]
-    lib.RimeClearComposition.argtypes = [C.c_size_t]
-    lib.RimeDestroySession.argtypes = [C.c_size_t]
-    lib.RimeFinalize.argtypes = []
-    lib.RimeJoinMaintenanceThread.argtypes = []
+    lib.rime_get_api.argtypes = []
+    lib.rime_get_api.restype = C.POINTER(RimeApi)
     return lib
 
 
@@ -195,8 +229,12 @@ def build_user_dir(shared_data):
 
 def collect_preedit(user_dir, shared_data, schema, codes):
     lib = load_librime()
+    api_ptr = lib.rime_get_api()
+    if not api_ptr or api_ptr.contents.data_size < data_size(RimeApi):
+        raise RuntimeError("incompatible librime API")
+    api = api_ptr.contents
     traits = RimeTraits()
-    traits.data_size = C.sizeof(RimeTraits)
+    traits.data_size = data_size(RimeTraits)
     traits.shared_data_dir = str(shared_data).encode()
     traits.user_data_dir = str(user_dir).encode()
     traits.distribution_name = b"Rime"
@@ -204,32 +242,31 @@ def collect_preedit(user_dir, shared_data, schema, codes):
     traits.distribution_version = b"1.7.3"
     traits.app_name = b"zhupin_benchmark"
     traits.min_log_level = 0
-    traits.log_level = 0
-    lib.RimeSetup(C.byref(traits))
-    lib.RimeInitialize(C.byref(traits))
-    lib.RimeStartMaintenance(1)
-    lib.RimeJoinMaintenanceThread()
-    sid = lib.RimeCreateSession()
-    if not lib.RimeSelectSchema(sid, schema.encode()):
-        lib.RimeDestroySession(sid)
-        lib.RimeFinalize()
+    api.setup(C.byref(traits))
+    api.initialize(C.byref(traits))
+    api.start_maintenance(1)
+    api.join_maintenance_thread()
+    sid = api.create_session()
+    if not api.select_schema(sid, schema.encode()):
+        api.destroy_session(sid)
+        api.finalize()
         raise RuntimeError(f"cannot select schema {schema}")
 
     out = {}
     for code in codes:
-        lib.RimeClearComposition(sid)
+        api.clear_composition(sid)
         for ch in code:
-            lib.RimeProcessKey(sid, ord(ch), 0)
+            api.process_key(sid, ord(ch), 0)
         ctx = RimeContext()
-        ctx.data_size = C.sizeof(RimeContext)
-        if lib.RimeGetContext(sid, C.byref(ctx)):
+        ctx.data_size = data_size(RimeContext)
+        if api.get_context(sid, C.byref(ctx)):
             preedit = ctx.composition.preedit.decode() if ctx.composition.preedit else ""
             out[code] = (preedit, ctx.menu.num_candidates)
-            lib.RimeFreeContext(C.byref(ctx))
+            api.free_context(C.byref(ctx))
         else:
             out[code] = (None, 0)
-    lib.RimeDestroySession(sid)
-    lib.RimeFinalize()
+    api.destroy_session(sid)
+    api.finalize()
     return out
 
 
@@ -283,6 +320,9 @@ def main():
         f"syllables: {len(syllables)}  codes: {len(expected)}  checked: {checked}  "
         f"segmented: {len(segmented)}  known: {len(known)}  unexpected: {len(unexpected)}"
     )
+    if not checked:
+        print("No codes checked. Check the tone-marked dictionary and Rime setup.", file=sys.stderr)
+        return 1
     for code, vals, out in segmented:
         print(f"  segmented (normal): {code}: expected {vals}, got {out!r}")
     for code, vals, out in known:
